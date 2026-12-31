@@ -1,0 +1,20 @@
+models:
+  - name: fct_triage
+    description: One row per message with its latest decision.
+    columns:
+      - name: message_id
+        data_tests: [unique, not_null]
+      - name: status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: {values: [routed, review, failed]}
+      - name: team
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [cards, card-payments, cash, transfers, top-ups, accounts, security]
+  - name: mart_team_queue
+    description: Open work per team and urgency.
+  - name: mart_review_share
+    description: Share of messages per intent that need a person.

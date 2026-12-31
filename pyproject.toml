@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bank-message-triage"
+version = "0.1.0"
+description = "Streaming pipeline that reads bank customer messages and routes them to the right team"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "pydantic>=2.7",
+    "confluent-kafka>=2.5",
+    "pyspark>=4.0,<4.2",
+    "pandas>=2.2",
+    "pyarrow>=15",
+    "duckdb>=1.1",
+    "scikit-learn>=1.10",
+]
+
+[project.optional-dependencies]
+cloud = ["google-genai>=3.12", "google-cloud-bigquery>=3.25", "dbt-bigquery>=1.9"]
+dev = ["pytest>=8", "ruff>=0.6", "dbt-duckdb>=1.9"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+triage = ["examples.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

@@ -1,0 +1,14 @@
+message_triage:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', '../state/triage.duckdb') }}"
+      schema: main
+    cloud:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('BQ_PROJECT', '') }}"
+      dataset: "{{ env_var('BQ_DATASET', 'message_triage') }}"
+      threads: 4
+      maximum_bytes_billed: 1000000000

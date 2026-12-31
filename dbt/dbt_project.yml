@@ -1,0 +1,13 @@
+name: message_triage
+version: "1.0"
+profile: message_triage
+model-paths: [models]
+test-paths: [tests]
+models:
+  message_triage:
+    staging: {+materialized: view}
+    marts: {+materialized: table}
+vars:
+  # USD per million tokens. Set both to the current price of the model you use.
+  price_in: 0
+  price_out: 0
